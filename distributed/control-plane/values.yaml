@@ -500,3 +500,7 @@ wso2:
           carbonDatabase: 50M
           # -- For persisting the indexed solr data
           solrIndexedData: 50M
+
+marketplace:
+  serviceName: "wso2-apimanager.endpoints.wso2-marketplace-public.cloud.goog"
+  serviceLevel: "default"

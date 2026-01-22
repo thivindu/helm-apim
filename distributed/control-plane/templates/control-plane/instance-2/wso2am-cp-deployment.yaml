@@ -32,6 +32,9 @@ spec:
         checksum.am.cp.conf: {{ include (print $.Template.BasePath "/control-plane/instance-2/wso2am-cp-conf.yaml") . | sha256sum }}
         checksum.am.cp.conf.log4j2: {{ include (print $.Template.BasePath "/control-plane/wso2am-cp-conf-log4j2.yaml") . | sha256sum }}
         checksum.am.cp.conf.secret: {{ include (print $.Template.BasePath "/control-plane/wso2am-cp-conf-secret-conf.yaml") . | sha256sum }}
+        {{- if .Values.marketplace }}
+        cloudmarketplace.googleapis.com/product.metadata: "v1:{\"services\":[{\"service_name\":\"{{ .Values.marketplace.serviceName }}\", \"service_level\":\"{{ .Values.marketplace.serviceLevel }}\"}]}"
+        {{- end }}
       labels:
         deployment: {{ template "apim-helm-cp.fullname" . }}
         node: {{ template "apim-helm-cp.fullname" . }}-2
@@ -63,7 +66,7 @@ spec:
           type: RuntimeDefault
       containers:
       - name: wso2am-control-plane
-        image: {{ .Values.wso2.deployment.image.registry }}/{{ .Values.wso2.deployment.image.repository }}@{{ .Values.wso2.deployment.image.digest }}
+        image: {{ .Values.wso2.deployment.image }}
         imagePullPolicy: {{ .Values.wso2.deployment.imagePullPolicy }}
         env:
         - name: PROFILE_NAME
